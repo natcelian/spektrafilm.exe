@@ -1,0 +1,26 @@
+The Reco tab's denoise networks, and where they come from
+=========================================================
+
+The Dyeworks ships four neural networks (the files under _internal/spektrafilm/data/recover/).
+All of them are GPL-3.0, like the program, and each is used unchanged except for the format.
+The full licence text beside each is in that folder (ansel/LICENSE, rawnind/LICENSE) and
+in the LICENSE at the top of this bundle.
+
+Clean and Deep (denoise-large-single-v1, denoise-large-multi-v1)
+    Ansel denoise, by Aurelien Pierre. https://github.com/aurelienpierreeng/ansel-denoise
+    GPL-3.0. The weights were converted to ONNX graphs without being altered. The noise
+    profiles in ansel/noiseprofiles.json are darktable's. The tiling, the noise scale and the
+    low-band fusion in spektrafilm/utils/raw_denoise.py follow the published architecture and
+    the reference implementation (ansel_denoise/model.py, cfa.py).
+    The Ansel Training Data License (ansel/LICENSE-DATA.md) governs the training tiles, which
+    this program does not contain; it is included because it is part of what was downloaded.
+
+Sharp (model_linear, RawNIND UtNet2)
+    RawNIND, by Benoit Brummer and Christophe De Vleeschouwer, as released for darktable
+    (darktable-ai, rawdenoise-nind 5.6.0). GPL-3.0.
+
+onnxruntime (the engine that runs them): MIT, Copyright (c) Microsoft Corporation.
+    The text is in onnxruntime-MIT.txt.
+
+Where the source is: each project above publishes it under the address given. The converted
+ONNX files and the code that runs them are in this program's own repository.
